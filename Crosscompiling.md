@@ -10,6 +10,44 @@ The qemu needs to be compiled with static-user USE-flag and the Switch-compatibl
 echo 'app-emulation/qemu static-user' > /etc/portage/package.use/qemu
 echo 'QEMU_USER_TARGETS="aarch64"' >> /etc/portage/make.conf
 emerge app-emulation/qemu
-/etc/init.d/qemu-binfmt start # Done in "./qemu-chroot.sh" script
+/etc/init.d/qemu-binfmt start # Done in `./qemu-chroot.sh` script
 ```
-The trick is to copy /usr/bin/qemu-aarch64 to an aarch64 root, then you can chroot this root like native, and work with the emulated target arch aarch64. See the "./qemu-chroot.sh" script for more details.
+The trick is to copy /usr/bin/qemu-aarch64 to an aarch64 root, then you can chroot this root like native, and work with the emulated target arch aarch64. See the `./qemu-chroot.sh` script for more details.
+The script collection is designed to have an nintendo switch root in ./root/ directory for cross-compiling environment. To enter the environment the `./qemu-chroot.sh` should be used. 
+
+# Speed up with cross-compiler and distcc
+To get faster compilation times I recommend to use cross-compiler and distcc to speed up the workload.
+The Cross-Compiler you can get with crossdev.
+```
+emerge crossdev
+crossdev -S --gcc 7.3.0-r6 -t aarch64-unknown-linux-gnu
+```
+distcc needs to be emerged/installed on both, host and in the qemu-chroot.
+Then on host the `--allow 127.0.0.0/24"` is enough in `/etc/conf.d/distcc`
+In qemu-chroot the `127.0.0.1:3632` (IP with Port!) needed in `/etc/distcc/hosts` to send compiling tasks to host distcc cross-compiler. See `./buildscripts/update_buildhost.sh` for more details.
+
+# Setup Nintendo switch cross compiling environment
+
+Use the Gentoo release tarball
+```
+mkdir ./root/
+cd ./root/
+tar -zvxf switch-gentoo-release-2019-08-29.tar.gz
+cd ..
+./buildscripts/update_buildhost.sh
+```
+
+Bootstrap using release builder script
+```
+./buildscripts/build_release.sh
+cp -a ./out/release ./root/
+./buildscripts/update_buildhost.sh
+```
+Enter end use the environment
+```
+./qemu-chroot.sh ./root/
+emerge what you need
+
+exit
+cp -a /packages/ your_binhost_on_http_server
+```
