@@ -8,7 +8,7 @@ This Repo contains some scripts and informations that makes the way straighter. 
 # Informations
 [[Understanding the Boot chain|Boot Chain]]
 
-[[Installation of precompiled Release package|Release Package]]
+[[Installation of precompiled Release package|Install Release Package]]
 
 [[Portage confirugration - Be able to install from scratch|Portage confirugration]]
 
