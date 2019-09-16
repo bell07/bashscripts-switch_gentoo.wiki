@@ -19,7 +19,7 @@ The script collection is designed to have an nintendo switch root in ./root/ dir
 To get faster compilation times I recommend to use cross-compiler and distcc to speed up the workload.
 The Cross-Compiler you can get with crossdev.
 ```
-emerge crossdev
+emerge crossdev distcc
 crossdev -S --gcc 7.3.0-r6 -t aarch64-unknown-linux-gnu
 ```
 distcc needs to be emerged/installed on both, host and in the qemu-chroot.
