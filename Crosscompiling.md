@@ -28,7 +28,11 @@ In qemu-chroot the `127.0.0.1:3632` (IP with Port!) needed in `/etc/distcc/hosts
 
 # Setup Nintendo switch cross compiling environment
 
-Use the Gentoo release tarball
+At the first clone download and install this repo with all submodules
+```
+git clone --recurse-submodules https://github.com/bell07/bashscripts-switch_gentoo
+```
+Then **Way 1:** (faster, if release tarball already downloaded): go into hte script dir and extract the Gentoo release tarball to ./root/
 ```
 mkdir ./root/
 cd ./root/
@@ -37,7 +41,7 @@ cd ..
 ./buildscripts/update_buildhost.sh
 ```
 
-Bootstrap using release builder script
+**Way 2:** Bootstrap using release builder script
 ```
 ./buildscripts/build_release.sh
 cp -a ./out/release ./root/
@@ -45,8 +49,10 @@ cp -a ./out/release ./root/
 ```
 Enter end use the environment
 ```
-./qemu-chroot.sh ./root/
+./qemu-chroot.sh
 emerge what you need
+by default binary packages are rebuilt in the buildhost root trough FEATURES="-getbinpkg"
+See into ./buildscripts/update_buildhost.sh implementation for more info
 
 exit
 cp -a /packages/ your_binhost_on_http_server
