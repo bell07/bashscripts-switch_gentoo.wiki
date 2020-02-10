@@ -47,7 +47,7 @@ cd ..
 cp -a ./out/release ./root/
 ./buildscripts/update_buildhost.sh
 ```
-Enter end use the environment
+# Enter and use the environment
 ```
 ./qemu-chroot.sh
 emerge what you need
