@@ -1,6 +1,6 @@
 # Summary
 
-Gentoo is designed to compile native for system the compiling process is going on. Therefore the best way to compile packages for other system is to emulate the other system and then compile in emulator. Because any emulation is slow comparing to native execution, it is possible to move some compiling tasks back to the native host with cross-compiler.
+Gentoo is designed to compile native for system the compiling process is going on. Therefore the best way to compile packages for other system is to emulate the target system and then compile in emulator. Because any emulation is slow comparing to native execution, it is possible to move some compiling tasks back to the native host with cross-compiler.
 
 # Set up qemu emulator
 Kernel is required with `CONFIG_BINFMT_MISC` is set.
@@ -20,7 +20,7 @@ To get faster compilation times I recommend to use cross-compiler and distcc to 
 The Cross-Compiler you can get with crossdev.
 ```
 emerge crossdev distcc
-crossdev -S --gcc 7.3.0-r6 -t aarch64-unknown-linux-gnu
+crossdev -S --gcc 9.2.0-r2 -t aarch64-unknown-linux-gnu
 ```
 distcc needs to be emerged/installed on both, host and in the qemu-chroot.
 Then on host the `--allow 127.0.0.0/24"` is enough in `/etc/conf.d/distcc`
@@ -32,7 +32,7 @@ At the first clone download and install this repo with all submodules
 ```
 git clone --recurse-submodules https://github.com/bell07/bashscripts-switch_gentoo
 ```
-Then **Way 1:** (faster, if release tarball already downloaded): go into hte script dir and extract the Gentoo release tarball to ./root/
+Then **Way 1:** (faster, if release tarball already downloaded): go into the script directory and extract the Gentoo release tarball to ./root/
 ```
 mkdir ./root/
 cd ./root/
@@ -51,9 +51,12 @@ Enter end use the environment
 ```
 ./qemu-chroot.sh
 emerge what you need
-by default binary packages are rebuilt in the buildhost root trough FEATURES="-getbinpkg"
+```
+By default binary packages are rebuilt in the buildhost root trough FEATURES="-getbinpkg"
 See into ./buildscripts/update_buildhost.sh implementation for more info
-
+```
 exit
-cp -a /packages/ your_binhost_on_http_server
+```
+```
+rsync -av --delete --progress packages your_binhost:/var/www/localhost/htdocs/pub/gentoo-switch-gcc9/
 ```
