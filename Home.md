@@ -15,3 +15,5 @@ This Repo contains some scripts and informations that makes the way straighter. 
 [[Use binhost to save compiling time|Binhost]]
 
 [[Own crosscompiling binhost|Crosscompiling]]
+
+[[This scripts collection in detail|Scripts]]
