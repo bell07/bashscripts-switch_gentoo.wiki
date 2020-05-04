@@ -20,7 +20,7 @@ To get faster compilation times I recommend to use cross-compiler and distcc to 
 The Cross-Compiler you can get with crossdev.
 ```
 emerge crossdev distcc
-crossdev -S --gcc 9.2.0-r2 -t aarch64-unknown-linux-gnu
+crossdev -S -t aarch64-unknown-linux-gnu
 ```
 distcc needs to be emerged/installed on both, host and in the qemu-chroot.
 Then on host the `--allow 127.0.0.0/24"` is enough in `/etc/conf.d/distcc`
