@@ -30,7 +30,7 @@ In qemu-chroot the `127.0.0.1:3632` (IP with Port!) needed in `/etc/distcc/hosts
 
 At the first clone download and install this repo with all submodules
 ```
-git clone --recurse-submodules https://github.com/bell07/bashscripts-switch_gentoo
+git clone --recurse-submodules https://github.com/bell07/bashscripts-switch_gentoo switch_gentoo
 ```
 Then **Way 1:** (faster, if release tarball already downloaded): go into the script directory and extract the Gentoo release tarball to ./root/
 ```
